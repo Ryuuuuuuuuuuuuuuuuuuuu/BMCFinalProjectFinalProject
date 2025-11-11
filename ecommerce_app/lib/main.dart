@@ -1,20 +1,20 @@
 import 'package:flutter/material.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'firebase_options.dart';
-import 'package:flutter_native_splash/flutter_native_splash.dart';
 import 'package:ecommerce_app/screens/auth_wrapper.dart';
+import 'package:flutter_native_splash/flutter_native_splash.dart';
 import 'package:ecommerce_app/providers/cart_provider.dart';
 import 'package:provider/provider.dart';
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:google_fonts/google_fonts.dart';
 
-// --- APP COLOR PALETTE ---
+
 const Color kRichBlack = Color(0xFF1D1F24);
 const Color kBrown = Color(0xFF8B5E3C);
 const Color kLightBrown = Color(0xFFD2B48C);
 const Color kOffWhite = Color(0xFFF8F4F0);
 
 void main() async {
+
   WidgetsBinding widgetsBinding = WidgetsFlutterBinding.ensureInitialized();
   FlutterNativeSplash.preserve(widgetsBinding: widgetsBinding);
 
@@ -22,14 +22,9 @@ void main() async {
     options: DefaultFirebaseOptions.currentPlatform,
   );
 
-  await FirebaseAuth.instance.setPersistence(Persistence.LOCAL);
-
-  final cartProvider = CartProvider();
-  cartProvider.initializeAuthListener();
-
   runApp(
-    ChangeNotifierProvider.value(
-      value: cartProvider,
+    ChangeNotifierProvider(
+      create: (context) => CartProvider(),
       child: const MyApp(),
     ),
   );
@@ -44,8 +39,7 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      title: 'eCommerce App',
-
+      title: 'education supplier',
 
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(
@@ -57,10 +51,13 @@ class MyApp extends StatelessWidget {
           background: kOffWhite,
         ),
         useMaterial3: true,
+
         scaffoldBackgroundColor: kOffWhite,
+
         textTheme: GoogleFonts.latoTextTheme(
           Theme.of(context).textTheme,
         ),
+
         elevatedButtonTheme: ElevatedButtonThemeData(
           style: ElevatedButton.styleFrom(
             backgroundColor: kBrown,
@@ -71,6 +68,7 @@ class MyApp extends StatelessWidget {
             ),
           ),
         ),
+
         inputDecorationTheme: InputDecorationTheme(
           border: OutlineInputBorder(
             borderRadius: BorderRadius.circular(12),
@@ -82,6 +80,7 @@ class MyApp extends StatelessWidget {
             borderSide: const BorderSide(color: kBrown, width: 2.0),
           ),
         ),
+
         cardTheme: CardThemeData(
           elevation: 1,
           color: Colors.white,
@@ -90,6 +89,7 @@ class MyApp extends StatelessWidget {
           ),
           clipBehavior: Clip.antiAlias,
         ),
+
         appBarTheme: const AppBarTheme(
           backgroundColor: Colors.white,
           foregroundColor: kRichBlack,
@@ -97,6 +97,7 @@ class MyApp extends StatelessWidget {
           centerTitle: true,
         ),
       ),
+
 
       home: const AuthWrapper(),
     );
