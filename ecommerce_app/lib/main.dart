@@ -7,14 +7,14 @@ import 'package:ecommerce_app/providers/cart_provider.dart';
 import 'package:provider/provider.dart';
 import 'package:google_fonts/google_fonts.dart';
 
-
-const Color kRichBlack = Color(0xFF1D1F24);
-const Color kBrown = Color(0xFF8B5E3C);
-const Color kLightBrown = Color(0xFFD2B48C);
-const Color kOffWhite = Color(0xFFF8F4F0);
+// 🎨 Educational color theme
+const Color kDeepBlue = Color(0xFF1E3A8A);
+const Color kSkyBlue = Color(0xFF60A5FA);
+const Color kLeafGreen = Color(0xFF81C784);
+const Color kSoftWhite = Color(0xFFF9FAFB);
+const Color kTextDark = Color(0xFF1E293B);
 
 void main() async {
-
   WidgetsBinding widgetsBinding = WidgetsFlutterBinding.ensureInitialized();
   FlutterNativeSplash.preserve(widgetsBinding: widgetsBinding);
 
@@ -39,28 +39,27 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      title: 'education supplier',
-
+      title: 'Education Supply',
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(
-          seedColor: kBrown,
+          seedColor: kSkyBlue,
           brightness: Brightness.light,
-          primary: kBrown,
+          primary: kSkyBlue,
           onPrimary: Colors.white,
-          secondary: kLightBrown,
-          background: kOffWhite,
+          secondary: kLeafGreen,
+          background: kSoftWhite,
         ),
         useMaterial3: true,
-
-        scaffoldBackgroundColor: kOffWhite,
-
-        textTheme: GoogleFonts.latoTextTheme(
-          Theme.of(context).textTheme,
+        scaffoldBackgroundColor: kSoftWhite,
+        textTheme: GoogleFonts.poppinsTextTheme(
+          Theme.of(context).textTheme.apply(
+            bodyColor: kTextDark,
+            displayColor: kTextDark,
+          ),
         ),
-
         elevatedButtonTheme: ElevatedButtonThemeData(
           style: ElevatedButton.styleFrom(
-            backgroundColor: kBrown,
+            backgroundColor: kSkyBlue,
             foregroundColor: Colors.white,
             padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 24),
             shape: RoundedRectangleBorder(
@@ -68,37 +67,32 @@ class MyApp extends StatelessWidget {
             ),
           ),
         ),
-
         inputDecorationTheme: InputDecorationTheme(
           border: OutlineInputBorder(
             borderRadius: BorderRadius.circular(12),
             borderSide: BorderSide(color: Colors.grey[400]!),
           ),
-          labelStyle: TextStyle(color: kBrown.withOpacity(0.8)),
+          labelStyle: TextStyle(color: kDeepBlue.withOpacity(0.8)),
           focusedBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(12),
-            borderSide: const BorderSide(color: kBrown, width: 2.0),
+            borderSide: const BorderSide(color: kSkyBlue, width: 2.0),
           ),
         ),
-
         cardTheme: CardThemeData(
-          elevation: 1,
+          elevation: 2,
           color: Colors.white,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(12),
           ),
           clipBehavior: Clip.antiAlias,
         ),
-
         appBarTheme: const AppBarTheme(
           backgroundColor: Colors.white,
-          foregroundColor: kRichBlack,
+          foregroundColor: kDeepBlue,
           elevation: 0,
           centerTitle: true,
         ),
       ),
-
-
       home: const AuthWrapper(),
     );
   }

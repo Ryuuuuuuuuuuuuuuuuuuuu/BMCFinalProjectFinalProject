@@ -27,14 +27,12 @@ class _SignUpScreenState extends State<SignUpScreen> {
     super.dispose();
   }
 
-
   Future<void> _signUp() async {
     if (!_formKey.currentState!.validate()) return;
 
     setState(() => _isLoading = true);
 
     try {
-
       final UserCredential userCredential =
       await _auth.createUserWithEmailAndPassword(
         email: _emailController.text.trim(),
@@ -47,9 +45,20 @@ class _SignUpScreenState extends State<SignUpScreen> {
           'role': 'user',
           'createdAt': FieldValue.serverTimestamp(),
         });
+
+        if (mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(
+              content: Text('Successfully signed up!'),
+              backgroundColor: Colors.green,
+              duration: Duration(seconds: 2),
+            ),
+          );
+        }
       }
 
       if (mounted) {
+        await Future.delayed(const Duration(seconds: 1));
         Navigator.pushReplacement(
           context,
           MaterialPageRoute(builder: (_) => const LoginScreen()),
